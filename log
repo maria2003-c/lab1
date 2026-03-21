@@ -17,3 +17,16 @@ exercises.c:49:42: error: expected expression before ‘int’
    49 |          int* num = (int*)malloc(size_of(int));
       |                                          ^~~
 fc4e370
+Sat Mar 21 01:07:51 AM UTC 2026: 
+ exercises.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘crea_lista’:
+exercises.c:49:34: error: implicit declaration of function ‘size_of’ [-Wimplicit-function-declaration]
+   49 |          int* num = (int*)malloc(size_of(int*));
+      |                                  ^~~~~~~
+exercises.c:49:42: error: expected expression before ‘int’
+   49 |          int* num = (int*)malloc(size_of(int*));
+      |                                          ^~~
+e20fe1f
