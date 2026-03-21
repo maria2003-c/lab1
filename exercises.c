@@ -91,12 +91,8 @@ void eliminaElementos(List*L, int elem)
          {
             free(dato);
             popCurrent(L);
-            dato = (int*)first(L);
          }
-         else 
-         {
             dato = (int*)next(L);
-         }
       }
 }
 
