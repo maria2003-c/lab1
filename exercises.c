@@ -41,8 +41,16 @@ debes reservar memoria para cada elemento que agregues.
 Al finalizar retorna la lista creada.
 */
 
-List* crea_lista() {
+List* crea_lista() 
+{
    List* L = create_list();
+   for (int i = 1; i <= 10; i++)
+      {
+         int* num = (int*)malloc(size_of(int));
+         *num = i;
+         pushBack(L, num);
+      }
+   
    return L;
 }
 
@@ -51,7 +59,15 @@ Ejercicio 2.
 Crea una función que reciba una lista de enteros (int*) y 
 retorne la suma de sus elementos.
 */
-int sumaLista(List *L) {
+int sumaLista(List *L) 
+{
+   int* dato = (int*)first(L);
+   int suma = 0;
+   while(dato != NULL)
+      {
+         suma += *dato;
+         dato = (int*)next(L);
+      }
    return 0;
 }
 
@@ -64,9 +80,16 @@ Asume que popCurrent luego de eliminar un elemento se
 posiciona en el elemento anterior.
 */
 
-void eliminaElementos(List*L, int elem){
-   printf("Eliminando elementos\n");
-
+void eliminaElementos(List*L, int elem)
+{
+   int* dato = (int*)first(L);
+   while(dato != NULL)
+      {
+         if(*dato == elem)
+         {
+            popCurrent(L);
+         }
+      }
 }
 
 /*
