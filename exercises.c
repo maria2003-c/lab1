@@ -24,10 +24,12 @@ void imprime_lista(List *L) {
 
 //Ojo que la pila se vacía al imprimir y se imprime en orden inverso
 //NO MODIFICAR
-void imprime_y_vacia_pila(Stack *P) {
+void imprime_y_vacia_pila(Stack *P) 
+{
    void *dato;
    printf("[");
-   while((dato = pop(P)) != NULL) {
+   while((dato = pop(P)) != NULL) 
+   {
       printf("%d ", *(int*)dato);
    }
    printf("]\n");
@@ -46,7 +48,7 @@ List* crea_lista()
    List* L = create_list();
    for (int i = 1; i <= 10; i++)
       {
-         int* num = (int*)malloc(size_of(int*));
+         int* num = (int*)malloc(sizeof(int));
          *num = i;
          pushBack(L, num);
       }
@@ -68,7 +70,7 @@ int sumaLista(List *L)
          suma += *dato;
          dato = (int*)next(L);
       }
-   return 0;
+   return suma;
 }
 
 /*
@@ -87,7 +89,13 @@ void eliminaElementos(List*L, int elem)
       {
          if(*dato == elem)
          {
+            free(dato);
             popCurrent(L);
+            dato = (int*)first(L);
+         }
+         else 
+         {
+            dato = (int*)next(L);
          }
       }
 }
