@@ -133,6 +133,23 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 
 int parentesisBalanceados(char *cadena) 
 {
+   Stack *pila = create_stack();
+
+   for(int i = 0; i < strlen(cadena); i++)
+      {
+         if(cadena[i] == '(')
+         {
+            push(pila, (void*)1);
+         }
+         else if(cadena[i] == ')')
+         {
+            if(top(pila) == NULL) return 0;
+            pop(pila);
+         }
+      }
+   if(top(pila) == NULL)return 1;
+
+   
    return 0;
 }
 
